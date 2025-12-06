@@ -1,0 +1,3 @@
+C:\ST\STM32CubeCLT_1.16.0\CMake\bin\cmake.exe -E rm -f CMakeFiles\usbTest.dir/objects.a
+C:\msys64\ucrt64\bin\ar.exe qc CMakeFiles\usbTest.dir/objects.a @CMakeFiles\usbTest.dir\objects1.rsp
+C:\msys64\ucrt64\bin\g++.exe -g  -u _printf_float -Wl,--whole-archive CMakeFiles\usbTest.dir/objects.a -Wl,--no-whole-archive -o bin\usbTest.exe -Wl,--out-implib,libusbTest.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\usbTest.dir\linkLibs.rsp
