@@ -1,3 +1,0 @@
-C:/Users/julia/Gopher Motorsports/STM32_Workspace/usbTest/build/CMakeFiles/usbTest.dir
-C:/Users/julia/Gopher Motorsports/STM32_Workspace/usbTest/build/CMakeFiles/edit_cache.dir
-C:/Users/julia/Gopher Motorsports/STM32_Workspace/usbTest/build/CMakeFiles/rebuild_cache.dir

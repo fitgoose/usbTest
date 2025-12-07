@@ -26,7 +26,13 @@
 #endif
 #include <stdio.h>
 #include "bridge.h"
-#include <tchar.h>
+#ifdef _WIN32
+    #include <tchar.h>
+#else
+    using TCHAR = char;
+    #define _T(x) x
+    using LPCTSTR = const char*;
+#endif
 
 #define TEST_BUF_SIZE 3000
 
