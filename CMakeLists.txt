@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.10)
 
 # Set project name
-project(usbTest LANGUAGES CXX)
+project(GopherLink LANGUAGES CXX)
 
 # Set C++ standard
 set(CMAKE_CXX_STANDARD 17)
@@ -26,15 +26,15 @@ file(GLOB SOURCES "${CMAKE_SOURCE_DIR}/src/*.cpp")
 
 # Add executable
 
-add_executable(usbTest ${SOURCES})
+add_executable(GopherLink ${SOURCES})
 
 if (WIN32)
-    target_link_libraries(usbTest PRIVATE Shlwapi)
+    target_link_libraries(GopherLink PRIVATE Shlwapi)
 
-    add_custom_command(TARGET usbTest POST_BUILD
+    add_custom_command(TARGET GopherLink POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
             ${CMAKE_SOURCE_DIR}/inc/STLinkUSBDriver.dll
-            $<TARGET_FILE_DIR:usbTest>
+            $<TARGET_FILE_DIR:GopherLink>
     )
 elseif (UNIX)
     # Root of your STM32CubeCLT install
@@ -44,12 +44,12 @@ elseif (UNIX)
     set(STM32CUBEPROG_LIB_DIR "${STM32CUBECLT_ROOT}/STM32CubeProgrammer/lib")
 
     # Link directly against the shared library
-    target_link_libraries(usbTest PRIVATE
+    target_link_libraries(GopherLink PRIVATE
         "${STM32CUBEPROG_LIB_DIR}/libSTLinkUSBDriver.so"
     )
 
     # Make the loader find the .so at runtime without needing LD_LIBRARY_PATH
-    set_target_properties(usbTest PROPERTIES
+    set_target_properties(GopherLink PROPERTIES
         BUILD_RPATH "${STM32CUBEPROG_LIB_DIR}"
         INSTALL_RPATH "${STM32CUBEPROG_LIB_DIR}"
     )
